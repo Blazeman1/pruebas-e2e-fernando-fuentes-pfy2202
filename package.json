@@ -1,5 +1,5 @@
 {
-  "name": "viajes-fernando-fuentes-pfy2202",
+  "name": "pruebas-unitarias-fernando-fuentes-pfy2202",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -10,11 +10,12 @@
     "build:pages": "vite build --mode ghpages",
     "preview": "vite preview",
     "lint": "eslint .",
-    "test": "vitest run",
+    "test": "jest",
     "test:e2e": "playwright test",
     "test:e2e:chromium": "playwright test --project=chromium --project=movil-chrome",
     "predeploy": "npm run build:pages",
-    "deploy": "gh-pages -d dist --nojekyll"
+    "deploy": "gh-pages -d dist --nojekyll",
+    "test:coverage": "jest --coverage"
   },
   "dependencies": {
     "react": "^19.1.0",
@@ -37,22 +38,39 @@
     "tailwindcss": "^3.4.17",
     "postcss": "^8.5.6",
     "autoprefixer": "^10.4.21",
-    "vitest": "^4.1.12",
     "gh-pages": "^6.3.0",
-    "@playwright/test": "1.56.1"
+    "@playwright/test": "1.56.1",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "jest-fixed-jsdom": "^0.0.11",
+    "babel-jest": "^30.5.2",
+    "@babel/core": "^7.29.0",
+    "@babel/preset-env": "^7.29.0",
+    "@babel/preset-react": "^7.28.5",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/user-event": "^14.6.1",
+    "identity-obj-proxy": "^3.0.0"
   },
-  "description": "Agencia de viajes con React: destinos por API REST mock y vuelos y hoteles por API GraphQL mock (PFY2202 - Exp2 S5)",
+  "description": "Pruebas unitarias con Jest, React Testing Library y MSW para la agencia de viajes Rumbo Sur (PFY2202 - Exp3 S6)",
   "author": "Fernando Fuentes Allende",
   "msw": {
     "workerDirectory": [
       "public"
     ]
   },
-  "homepage": "https://blazeman1.github.io/viajes-fernando-fuentes-pfy2202/",
+  "homepage": "https://blazeman1.github.io/pruebas-unitarias-fernando-fuentes-pfy2202/",
   "browserslist": [
     "defaults",
     "Firefox ESR",
     "Safari >= 15",
     "iOS >= 15"
-  ]
+  ],
+  "overrides": {
+    "glob": "^14.0.6",
+    "test-exclude": {
+      "minimatch": "^11.0.9"
+    }
+  }
 }

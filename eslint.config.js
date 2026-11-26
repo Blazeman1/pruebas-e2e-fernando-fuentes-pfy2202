@@ -4,7 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
-  { ignores: ['dist', 'public/mockServiceWorker.js', 'playwright-report', 'test-results'] },
+  { ignores: ['dist', 'coverage', 'public/mockServiceWorker.js', 'playwright-report', 'test-results'] },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
@@ -32,7 +32,18 @@ export default [
   },
   {
     // Archivos que corren en Node: configuración y pruebas de Playwright.
-    files: ['e2e/**/*.js', 'playwright.config.js', 'vite.config.js'],
+    files: ['e2e/**/*.js', 'playwright.config.js', 'vite.config.js', 'jest.config.js'],
     languageOptions: { globals: globals.node },
+  },
+  {
+    // Pruebas de Jest y su configuración: globals de Jest (describe, it, expect...).
+    files: ['src/**/*.test.{js,jsx}', 'jest/**/*.{js,jsx}'],
+    languageOptions: { globals: { ...globals.browser, ...globals.jest, ...globals.node } },
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
+  {
+    // Configuración de Babel y su plugin: CommonJS.
+    files: ['**/*.cjs'],
+    languageOptions: { sourceType: 'commonjs', globals: globals.node },
   },
 ]

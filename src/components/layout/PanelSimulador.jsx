@@ -1,6 +1,7 @@
 import { useRef, useSyncExternalStore } from 'react';
 import { ESCENARIOS, cambiarEscenario, obtenerEscenario, suscribirEscenario } from '../../mocks/simulador';
 import { estadoMock } from '../../config';
+import { recargarPagina } from '../../utils/navegador';
 
 // Panel de demostración: cambia el comportamiento del backend simulado
 // (REST y GraphQL a la vez) para ver cómo responde la interfaz.
@@ -45,7 +46,7 @@ export default function PanelSimulador() {
           <p className="mt-2 text-xs text-stone-500">{ESCENARIOS[escenario].detalle}</p>
         </fieldset>
         <p className="text-xs text-stone-500">API simulada: {modo}.</p>
-        <button type="button" onClick={() => window.location.reload()} className="btn-secundario w-full py-2 text-xs">
+        <button type="button" onClick={recargarPagina} className="btn-secundario w-full py-2 text-xs">
           Recargar sin caché
         </button>
       </div>

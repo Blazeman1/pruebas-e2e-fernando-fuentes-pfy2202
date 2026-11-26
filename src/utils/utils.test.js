@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { aFecha, diasEntre, formatearDuracion, formatearHora, formatearPrecio } from './formato';
 import { cotizar, habitacionesPara, hotelCubreVuelo, revisarViaje } from './viaje';
 

@@ -1,32 +1,23 @@
-// Pruebas de integración de las dos APIs simuladas (Vitest + MSW en Node).
-// Usan los MISMOS handlers que el navegador.
-import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
-import { setupServer } from 'msw/node';
-import { handlers } from '../mocks/handlers';
-import { cambiarEscenario, latencias } from '../mocks/simulador';
-import { configurarREST, obtenerDestino, obtenerDestinos } from './rest';
+// Pruebas de integración de las dos APIs simuladas (Jest + MSW en Node).
+// El servidor MSW (jest/servidor.js) usa los MISMOS handlers que el navegador.
+import { servidor } from '../../jest/servidor';
+import { cambiarEscenario } from '../mocks/simulador';
+import { obtenerDestino, obtenerDestinos } from './rest';
 import { OPCIONES_DE_VIAJE, SELECCION_VIAJE, crearClienteGraphQL } from './graphql';
 import { ApiError, errorDesdeGraphQL } from './errores';
 import { gql } from '@apollo/client';
 import { CABECERA_MOCK } from '../config';
 
-const servidor = setupServer(...handlers);
+// Cuenta las peticiones que llegan al servidor simulado.
 let peticiones = 0;
-servidor.events.on('request:start', () => peticiones++);
-
-beforeAll(() => {
-  latencias.normal = 0;
-  latencias.lenta = 0;
-  configurarREST({ baseUrl: 'http://localhost/api' });
-  servidor.listen({ onUnhandledRequest: 'error' });
-});
-afterEach(() => {
-  cambiarEscenario('normal');
+const contar = () => peticiones++;
+beforeEach(() => {
   peticiones = 0;
+  servidor.events.on('request:start', contar);
 });
-afterAll(() => servidor.close());
+afterEach(() => servidor.events.removeListener('request:start', contar));
 
-const nuevoCliente = () => crearClienteGraphQL({ uri: 'http://localhost/graphql' });
+const nuevoCliente = () => crearClienteGraphQL();
 const opciones = (destinoId) => nuevoCliente().query({ query: OPCIONES_DE_VIAJE, variables: { destinoId } });
 
 describe('API REST de destinos', () => {
@@ -41,8 +32,8 @@ describe('API REST de destinos', () => {
   });
 
   it('marca cada respuesta simulada con su cabecera (también los errores)', async () => {
-    const ok = await fetch('http://localhost/api/destinos');
-    const noExiste = await fetch('http://localhost/api/destinos/atlantida');
+    const ok = await fetch('/api/destinos');
+    const noExiste = await fetch('/api/destinos/atlantida');
     expect(ok.headers.get(CABECERA_MOCK)).toBe('1');
     expect(noExiste.status).toBe(404);
     expect(noExiste.headers.get(CABECERA_MOCK)).toBe('1');

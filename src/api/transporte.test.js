@@ -1,6 +1,5 @@
 // Respaldo automático: si el Service Worker deja de interceptar (le pasó a
 // Firefox al recargar), la petición se repite con la API simulada en memoria.
-import { describe, expect, it, vi } from 'vitest';
 import { CABECERA_MOCK } from '../config';
 import { configurarRespaldo, fetchConTiempo, usarTransporte } from './transporte';
 
@@ -10,7 +9,7 @@ const paginaHTML = () => new Response('<!doctype html><title>404</title>', { sta
 
 describe('transporte con respaldo', () => {
   it('usa la respuesta simulada tal cual cuando el Service Worker responde', async () => {
-    const respaldo = vi.fn();
+    const respaldo = jest.fn();
     usarTransporte(async () => simulada({ ok: true }));
     configurarRespaldo(respaldo);
     const respuesta = await fetchConTiempo('/api/destinos');
@@ -20,7 +19,7 @@ describe('transporte con respaldo', () => {
 
   it('pasa al modo en memoria UNA vez y repite las peticiones que no fueron simuladas', async () => {
     usarTransporte(async () => paginaHTML());
-    const respaldo = vi.fn(async () => usarTransporte(async () => simulada({ desde: 'memoria' })));
+    const respaldo = jest.fn(async () => usarTransporte(async () => simulada({ desde: 'memoria' })));
     configurarRespaldo(respaldo);
 
     const [a, b] = await Promise.all([fetchConTiempo('/api/destinos'), fetchConTiempo('/graphql', { method: 'POST', body: '{}' })]);

@@ -19,9 +19,29 @@ import NoEncontrado from './pages/NoEncontrado';
 //   /mi-viaje                  Vuelo + hotel elegidos y cotización (GraphQL: SeleccionViaje)
 //   *                          404
 //
-// basename: en GitHub Pages las rutas viven bajo /viajes-fernando-fuentes-pfy2202/.
+// basename: en GitHub Pages las rutas viven bajo /pruebas-unitarias-fernando-fuentes-pfy2202/.
 // Vite entrega ese prefijo en BASE_URL ("/" en desarrollo).
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+
+// El árbol de rutas, separado del router: la app lo monta dentro de
+// BrowserRouter y las pruebas dentro de MemoryRouter (con la ruta que quieran).
+export function RutasApp() {
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Inicio />} />
+        <Route path="destinos" element={<Navigate to="/" replace />} />
+        <Route path="destinos/:id" element={<Destino />}>
+          <Route index element={<Navigate to="vuelos" replace />} />
+          <Route path="vuelos" element={<VuelosDestino />} />
+          <Route path="hoteles" element={<HotelesDestino />} />
+        </Route>
+        <Route path="mi-viaje" element={<MiViaje />} />
+        <Route path="*" element={<NoEncontrado />} />
+      </Route>
+    </Routes>
+  );
+}
 
 export default function App() {
   // Un cliente de Apollo por aplicación (useState: se crea una sola vez).
@@ -31,19 +51,7 @@ export default function App() {
     <ApolloProvider client={clienteGraphQL}>
       <ViajeProvider>
         <BrowserRouter basename={basename}>
-          <Routes>
-            <Route element={<Layout />}>
-              <Route index element={<Inicio />} />
-              <Route path="destinos" element={<Navigate to="/" replace />} />
-              <Route path="destinos/:id" element={<Destino />}>
-                <Route index element={<Navigate to="vuelos" replace />} />
-                <Route path="vuelos" element={<VuelosDestino />} />
-                <Route path="hoteles" element={<HotelesDestino />} />
-              </Route>
-              <Route path="mi-viaje" element={<MiViaje />} />
-              <Route path="*" element={<NoEncontrado />} />
-            </Route>
-          </Routes>
+          <RutasApp />
         </BrowserRouter>
       </ViajeProvider>
     </ApolloProvider>

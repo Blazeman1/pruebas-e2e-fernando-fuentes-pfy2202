@@ -6,7 +6,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const PUERTO = 4173;
-const BASE = `http://localhost:${PUERTO}/viajes-fernando-fuentes-pfy2202/`;
+const BASE = `http://localhost:${PUERTO}/pruebas-unitarias-fernando-fuentes-pfy2202/`;
 
 export default defineConfig({
   testDir: './e2e',

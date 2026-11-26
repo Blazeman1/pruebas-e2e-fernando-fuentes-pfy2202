@@ -1,0 +1,38 @@
+// Se ejecuta antes de cada archivo de pruebas (setupFilesAfterEnv).
+import '@testing-library/jest-dom'; // matchers: toBeInTheDocument, toHaveTextContent, ...
+import { cleanup } from '@testing-library/react';
+import { servidor } from './servidor';
+import { cambiarEscenario, latencias } from '../src/mocks/simulador';
+import { limpiarCacheREST } from '../src/hooks/useApi';
+import { configurarRespaldo, usarTransporte } from '../src/api/transporte';
+
+// Sin latencia simulada: las pruebas no esperan 0,6 s por respuesta.
+latencias.normal = 0;
+latencias.lenta = 0;
+
+beforeAll(() => {
+  // onUnhandledRequest: 'error' → una petición sin handler hace fallar la prueba.
+  servidor.listen({ onUnhandledRequest: 'error' });
+
+  // El fetch de Node no acepta URLs relativas ('/api/destinos'); el navegador
+  // sí, porque las resuelve contra la página. Se imita ese comportamiento.
+  const fetchConMsw = globalThis.fetch;
+  globalThis.fetch = (entrada, opciones) =>
+    fetchConMsw(typeof entrada === 'string' ? new URL(entrada, window.location.href).href : entrada, opciones);
+});
+
+afterEach(() => {
+  cleanup(); // desmonta lo renderizado ANTES de reiniciar el simulador (evita avisos de act)
+  servidor.resetHandlers(); // quita los handlers agregados por una prueba
+  cambiarEscenario('normal');
+  limpiarCacheREST();
+  usarTransporte((...argumentos) => fetch(...argumentos));
+  configurarRespaldo(null);
+  localStorage.clear();
+  sessionStorage.clear();
+});
+
+afterAll(() => servidor.close());
+
+// jsdom no implementa el desplazamiento de la ventana (Layout sube al cambiar de página).
+window.scrollTo = jest.fn();
