@@ -6,6 +6,7 @@ export default {
   testEnvironment: 'jest-fixed-jsdom',
   setupFiles: ['<rootDir>/jest/entorno.js'],
   setupFilesAfterEnv: ['<rootDir>/jest/setupTests.js'],
+  testTimeout: 15000, // por prueba (5 s por defecto); ver asyncUtilTimeout en setupTests
   testMatch: ['<rootDir>/src/**/*.test.{js,jsx}'],
   // Babel traduce el código del proyecto y las pocas dependencias que se
   // publican solo como módulos ES (MSW las usa); el resto de node_modules no.

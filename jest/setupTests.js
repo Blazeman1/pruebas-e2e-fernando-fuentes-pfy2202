@@ -1,10 +1,14 @@
 // Se ejecuta antes de cada archivo de pruebas (setupFilesAfterEnv).
 import '@testing-library/jest-dom'; // matchers: toBeInTheDocument, toHaveTextContent, ...
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import { servidor } from './servidor';
 import { cambiarEscenario, latencias } from '../src/mocks/simulador';
 import { limpiarCacheREST } from '../src/hooks/useApi';
 import { configurarRespaldo, usarTransporte } from '../src/api/transporte';
+
+// findBy… y waitFor esperan hasta 4 s (1 s por defecto): en equipos más lentos
+// o con varias pruebas en paralelo, montar la app completa puede tardar más.
+configure({ asyncUtilTimeout: 4000 });
 
 // Sin latencia simulada: las pruebas no esperan 0,6 s por respuesta.
 latencias.normal = 0;

@@ -1,5 +1,5 @@
 // Página de inicio: destinos desde la API REST (MSW), filtros y errores.
-import { screen, within } from '@testing-library/react';
+import { act, screen, within } from '@testing-library/react';
 import { renderizarApp } from '../../jest/utilidades';
 import { cambiarEscenario } from '../mocks/simulador';
 
@@ -67,7 +67,8 @@ describe('Inicio', () => {
     cambiarEscenario('error500');
     const { user } = renderizarApp('/');
     expect(await screen.findByRole('heading', { name: 'El servidor tuvo un problema' }, { timeout: 4000 })).toBeInTheDocument();
-    cambiarEscenario('normal');
+    // El panel del simulador está montado y se actualiza: el cambio va dentro de act().
+    act(() => cambiarEscenario('normal'));
     await user.click(screen.getByRole('button', { name: 'Reintentar' }));
     expect(await screen.findByRole('link', { name: 'Cusco, Perú' })).toBeInTheDocument();
   });
