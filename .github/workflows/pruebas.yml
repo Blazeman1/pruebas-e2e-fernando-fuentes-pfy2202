@@ -1,8 +1,11 @@
-# Pruebas automáticas en cada push a main: lint, pruebas unitarias (Jest)
-# y pruebas de punta a punta en Chromium, Firefox, WebKit y dos teléfonos (Playwright).
-# Las pruebas unitarias (Jest + React Testing Library + MSW) corren con cobertura:
-# si baja del umbral de jest.config.js, el flujo falla.
-name: Pruebas
+# Calidad del código en cada push a main:
+#   1. Linting: ESLint (errores y malas prácticas) y Prettier (formato).
+#   2. Pruebas unitarias e integradas: Jest + React Testing Library + MSW, con
+#      cobertura (si baja del umbral de jest.config.js, el flujo falla).
+#   3. Pruebas E2E con Cypress sobre la app levantada con `npm start`.
+#   4. Pruebas de compatibilidad con Playwright en Chromium, Firefox, WebKit,
+#      Android e iPhone (heredadas de la semana 5).
+name: Calidad
 
 on:
   push:
@@ -11,11 +14,11 @@ on:
   workflow_dispatch:
 
 jobs:
-  pruebas:
+  calidad:
     # Versión fija de Ubuntu: "ubuntu-latest" ya apunta a Ubuntu 26.04, que
     # Playwright 1.56 no soporta (no puede instalar los navegadores ahí).
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,7 +26,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run lint
+
+      - name: Linting (ESLint)
+        run: npm run lint
+      - name: Formato (Prettier)
+        run: npm run format:check
+
       - name: Pruebas unitarias con cobertura (Jest + RTL + MSW)
         run: npm run test:coverage
       - uses: actions/upload-artifact@v4
@@ -32,9 +40,25 @@ jobs:
           name: cobertura
           path: coverage/
           retention-days: 14
+
+      - name: Pruebas E2E (Cypress)
+        uses: cypress-io/github-action@v6
+        with:
+          install: false # ya instalado por npm ci
+          start: npm start
+          wait-on: 'http://localhost:5173'
+          wait-on-timeout: 120
+          browser: chrome
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: cypress-capturas
+          path: cypress/screenshots/
+          retention-days: 14
+
       - name: Instalar navegadores de Playwright
         run: npx playwright install --with-deps chromium firefox webkit
-      - name: Pruebas de punta a punta (5 navegadores)
+      - name: Pruebas de compatibilidad (Playwright, 5 navegadores)
         run: npx playwright test
       - uses: actions/upload-artifact@v4
         if: always()
