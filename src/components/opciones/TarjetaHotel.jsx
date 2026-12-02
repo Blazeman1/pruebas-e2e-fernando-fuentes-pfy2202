@@ -25,17 +25,24 @@ export default function TarjetaHotel({ hotel, vueloElegido, elegido, otroDestino
             <h3 className="font-sans text-lg font-bold">{hotel.nombre}</h3>
             <p className="text-sm text-stone-500">{hotel.barrio}</p>
           </div>
-          <p className="shrink-0 rounded-lg bg-mar-700 px-2 py-1 text-sm font-bold text-white" title="Calificación de los huéspedes">
-            <span className="sr-only">Calificación </span>{hotel.calificacion.toFixed(1)}
+          <p
+            className="shrink-0 rounded-lg bg-mar-700 px-2 py-1 text-sm font-bold text-white"
+            title="Calificación de los huéspedes"
+          >
+            <span className="sr-only">Calificación </span>
+            {hotel.calificacion.toFixed(1)}
           </p>
         </div>
         <ul className="flex flex-wrap gap-1.5" aria-label="Servicios">
           {hotel.servicios.map((s) => (
-            <li key={s} className="rounded-md bg-arena-100 px-2 py-0.5 text-xs text-stone-700">{s}</li>
+            <li key={s} className="rounded-md bg-arena-100 px-2 py-0.5 text-xs text-stone-700">
+              {s}
+            </li>
           ))}
         </ul>
         <p className="text-sm text-stone-600">
-          Recibe huéspedes del <strong>{formatearFechaCorta(hotel.disponibleDesde)}</strong> al <strong>{formatearFechaCorta(hotel.disponibleHasta)}</strong>
+          Recibe huéspedes del <strong>{formatearFechaCorta(hotel.disponibleDesde)}</strong> al{' '}
+          <strong>{formatearFechaCorta(hotel.disponibleHasta)}</strong>
         </p>
         {vueloElegido && (
           <p className={`text-sm font-medium ${compatible ? 'text-emerald-700' : 'text-coral-700'}`}>
@@ -51,7 +58,9 @@ export default function TarjetaHotel({ hotel, vueloElegido, elegido, otroDestino
           <span className="block text-2xl font-bold">{formatearPrecio(hotel.precioNoche)}</span>
           <span className="text-xs text-stone-500">por noche, habitación doble</span>
           {noches && compatible && (
-            <span className="block text-xs text-stone-500">{formatearPrecio(hotel.precioNoche * noches)} por {plural(noches, 'noche')}</span>
+            <span className="block text-xs text-stone-500">
+              {formatearPrecio(hotel.precioNoche * noches)} por {plural(noches, 'noche')}
+            </span>
           )}
         </p>
         <BotonElegir

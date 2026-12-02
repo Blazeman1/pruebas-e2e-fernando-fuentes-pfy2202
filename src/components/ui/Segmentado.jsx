@@ -13,7 +13,9 @@ export default function Segmentado({ etiqueta, opciones, valor, onCambiar }) {
               aria-pressed={activo}
               onClick={() => onCambiar(opcion.valor)}
               className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors ${
-                activo ? 'border-mar-700 bg-mar-700 font-semibold text-white' : 'border-stone-300 bg-white text-stone-700 hover:border-mar-500'
+                activo
+                  ? 'border-mar-700 bg-mar-700 font-semibold text-white'
+                  : 'border-stone-300 bg-white text-stone-700 hover:border-mar-500'
               }`}
             >
               {opcion.texto}

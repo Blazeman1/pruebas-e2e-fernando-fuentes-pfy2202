@@ -19,7 +19,7 @@ import NoEncontrado from './pages/NoEncontrado';
 //   /mi-viaje                  Vuelo + hotel elegidos y cotización (GraphQL: SeleccionViaje)
 //   *                          404
 //
-// basename: en GitHub Pages las rutas viven bajo /pruebas-unitarias-fernando-fuentes-pfy2202/.
+// basename: en GitHub Pages las rutas viven bajo /pruebas-e2e-fernando-fuentes-pfy2202/.
 // Vite entrega ese prefijo en BASE_URL ("/" en desarrollo).
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
 

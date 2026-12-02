@@ -83,7 +83,10 @@ test.describe('Vuelos y hoteles (API GraphQL) y navegación', () => {
 
   test('ordena y filtra los vuelos sin nuevas peticiones', async ({ page }) => {
     await page.goto('destinos/cusco/vuelos');
-    const precios = page.getByRole('article', { name: /^Vuelo / }).locator('.text-2xl.font-bold').filter({ hasText: '$' });
+    const precios = page
+      .getByRole('article', { name: /^Vuelo / })
+      .locator('.text-2xl.font-bold')
+      .filter({ hasText: '$' });
     await expect(precios).toHaveCount(5);
     const valores = (await precios.allTextContents()).map((t) => Number(t.replace(/\D/g, '')));
     expect(valores).toEqual([...valores].sort((a, b) => a - b));
@@ -115,14 +118,20 @@ test.describe('Mi viaje (estado con useState y useEffect)', () => {
   test('arma un viaje con vuelo y hotel, cotiza y lo recuerda al recargar', async ({ page }) => {
     await page.goto('destinos/cusco/vuelos');
     // El vuelo más barato con cupos (orden por precio).
-    await page.getByRole('button', { name: /^Elegir el vuelo/ }).first().click();
+    await page
+      .getByRole('button', { name: /^Elegir el vuelo/ })
+      .first()
+      .click();
     await expect(page.getByRole('status').getByText('Vuelo agregado a tu viaje a Cusco.')).toBeVisible();
     await expect(page.getByRole('link', { name: /Mi viaje/ })).toContainText('1');
 
     await page.getByRole('link', { name: /^Hoteles/ }).click();
     await page.getByText('Para las fechas de mi vuelo').click();
     await expect(page.getByRole('article', { name: /^Hotel / })).toHaveCount(2);
-    await page.getByRole('button', { name: /^Elegir el hotel/ }).first().click();
+    await page
+      .getByRole('button', { name: /^Elegir el hotel/ })
+      .first()
+      .click();
     await expect(page.getByRole('link', { name: /Mi viaje/ })).toContainText('2');
 
     await page.getByRole('link', { name: /Mi viaje/ }).click();
@@ -147,7 +156,10 @@ test.describe('Mi viaje (estado con useState y useEffect)', () => {
     await page.goto('destinos/cusco/vuelos');
     await page.locator('#orden-vuelos').selectOption('salida');
     // Segunda salida de Cusco: quedan 3 asientos.
-    await page.getByRole('button', { name: /^Elegir el vuelo/ }).nth(1).click();
+    await page
+      .getByRole('button', { name: /^Elegir el vuelo/ })
+      .nth(1)
+      .click();
     await page.getByRole('link', { name: /Mi viaje/ }).click();
     for (let i = 0; i < 2; i++) await page.getByRole('button', { name: 'Agregar un pasajero' }).click();
     await expect(page.getByRole('alert')).toContainText('El vuelo solo tiene 3 asientos disponibles para 4 pasajeros.');
@@ -173,7 +185,6 @@ test.describe('Robustez', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Madrid, España' })).toBeVisible();
   });
 
-
   // Reproduce lo que le pasó a Firefox al recargar: la página que se cierra le
   // avisa al Service Worker "me fui" y este deja de atender a la página nueva.
   test('si el Service Worker deja de interceptar, la app pasa sola al modo en memoria', async ({ page }) => {
@@ -192,7 +203,9 @@ test.describe('Robustez', () => {
   // Lo que le pasaba a Firefox al recargar: la página nueva no quedaba bajo el
   // control del Service Worker y MSW, para recuperarlo, recargaba la página una
   // y otra vez. Aquí se fuerza esa situación en cualquier navegador.
-  test('si la página recargada queda sin control del Service Worker, no entra en un ciclo de recargas', async ({ page }) => {
+  test('si la página recargada queda sin control del Service Worker, no entra en un ciclo de recargas', async ({
+    page,
+  }) => {
     await page.goto('destinos/tokio/hoteles');
     await expect(page.getByRole('article', { name: /^Hotel / })).toHaveCount(4);
     const modo = await page.evaluate(() => document.documentElement.dataset.modoApi);

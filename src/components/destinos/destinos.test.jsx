@@ -54,7 +54,14 @@ describe('TarjetaDestino', () => {
 
 describe('ListaActividades', () => {
   it('lista cada actividad con su tipo y detalle', () => {
-    render(<ListaActividades actividades={[{ nombre: 'Machu Picchu', tipo: 'Cultura', detalle: 'Día completo.' }, { nombre: 'Feria', tipo: 'Ciudad' }]} />);
+    render(
+      <ListaActividades
+        actividades={[
+          { nombre: 'Machu Picchu', tipo: 'Cultura', detalle: 'Día completo.' },
+          { nombre: 'Feria', tipo: 'Ciudad' },
+        ]}
+      />
+    );
     expect(screen.getAllByRole('listitem')).toHaveLength(2);
     expect(screen.getByText('Día completo.')).toBeInTheDocument();
   });

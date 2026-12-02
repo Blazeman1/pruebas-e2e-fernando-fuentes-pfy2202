@@ -1,7 +1,11 @@
 // Cupo disponible de un vuelo (asientos) o de un hotel (habitaciones).
 export default function Disponibilidad({ cantidad, unidad, unidades }) {
   if (cantidad === 0) {
-    return <span className="rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-semibold text-red-700 ring-1 ring-inset ring-red-200">Agotado</span>;
+    return (
+      <span className="rounded-full bg-red-50 px-2.5 py-0.5 text-xs font-semibold text-red-700 ring-1 ring-inset ring-red-200">
+        Agotado
+      </span>
+    );
   }
   const pocos = cantidad <= 5;
   return (

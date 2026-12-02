@@ -27,7 +27,12 @@ export default function PostalDestino({ destino, grande = false }) {
         className={`absolute -z-10 rounded-full bg-[#fcd9a8]/50 ${grande ? 'h-24 w-24 sm:h-32 sm:w-32' : 'h-12 w-12'}`}
         style={sol}
       />
-      <svg aria-hidden="true" viewBox="0 0 100 60" preserveAspectRatio="none" className="absolute inset-0 -z-10 h-full w-full">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 100 60"
+        preserveAspectRatio="none"
+        className="absolute inset-0 -z-10 h-full w-full"
+      >
         <path d="M0 46 Q 25 38 50 45 T 100 42 V60 H0Z" fill="#000" opacity="0.12" />
         <path d="M0 52 Q 30 46 60 52 T 100 50 V60 H0Z" fill="#000" opacity="0.14" />
       </svg>
@@ -38,8 +43,14 @@ export default function PostalDestino({ destino, grande = false }) {
         {destino.aeropuerto}
       </span>
       <div className={`absolute ${grande ? 'bottom-6 left-6 sm:bottom-8 sm:left-8' : 'bottom-4 left-5'}`}>
-        <p className={`font-semibold uppercase tracking-widest text-white/80 ${grande ? 'text-sm' : 'text-xs'}`}>{destino.pais}</p>
-        <p className={`font-display font-bold leading-tight drop-shadow-sm ${grande ? 'text-4xl sm:text-5xl' : 'text-2xl'}`}>{destino.nombre}</p>
+        <p className={`font-semibold uppercase tracking-widest text-white/80 ${grande ? 'text-sm' : 'text-xs'}`}>
+          {destino.pais}
+        </p>
+        <p
+          className={`font-display font-bold leading-tight drop-shadow-sm ${grande ? 'text-4xl sm:text-5xl' : 'text-2xl'}`}
+        >
+          {destino.nombre}
+        </p>
       </div>
     </div>
   );

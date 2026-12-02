@@ -9,7 +9,10 @@ export function EsqueletoTarjetas({ cantidad = 6 }) {
             <div className="hueso h-5 w-2/3" />
             <div className="hueso h-4 w-full" />
             <div className="hueso h-4 w-5/6" />
-            <div className="flex gap-2 pt-1"><div className="hueso h-5 w-16 rounded-full" /><div className="hueso h-5 w-20 rounded-full" /></div>
+            <div className="flex gap-2 pt-1">
+              <div className="hueso h-5 w-16 rounded-full" />
+              <div className="hueso h-5 w-20 rounded-full" />
+            </div>
           </div>
         </div>
       ))}
@@ -39,7 +42,9 @@ export function EsqueletoFicha() {
     <div role="status" aria-label="Cargando destino" className="space-y-6">
       <div className="hueso h-56 rounded-2xl sm:h-64" />
       <div className="grid gap-4 sm:grid-cols-4">
-        {Array.from({ length: 4 }, (_, i) => <div key={i} className="hueso h-16" />)}
+        {Array.from({ length: 4 }, (_, i) => (
+          <div key={i} className="hueso h-16" />
+        ))}
       </div>
     </div>
   );

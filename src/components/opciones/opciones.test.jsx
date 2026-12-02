@@ -96,7 +96,13 @@ describe('TarjetaHotel', () => {
   });
 
   it('advierte cuando el hotel no recibe huéspedes en las fechas del vuelo', () => {
-    render(<TarjetaHotel hotel={{ ...hotelEjemplo, disponibleHasta: '2026-12-15' }} vueloElegido={vueloEjemplo} elegido={false} />);
+    render(
+      <TarjetaHotel
+        hotel={{ ...hotelEjemplo, disponibleHasta: '2026-12-15' }}
+        vueloElegido={vueloEjemplo}
+        elegido={false}
+      />
+    );
     expect(screen.getByText('✕ No recibe huéspedes en las fechas de tu vuelo.')).toBeInTheDocument();
     expect(screen.queryByText(/por 8 noches/)).not.toBeInTheDocument();
   });
@@ -110,7 +116,10 @@ describe('BarraLista', () => {
       <BarraLista
         id="orden"
         orden="precio"
-        opcionesOrden={[{ valor: 'precio', texto: 'Menor precio' }, { valor: 'salida', texto: 'Fecha de salida' }]}
+        opcionesOrden={[
+          { valor: 'precio', texto: 'Menor precio' },
+          { valor: 'salida', texto: 'Fecha de salida' },
+        ]}
         onOrden={onOrden}
         soloDisponibles={false}
         onSoloDisponibles={onSoloDisponibles}

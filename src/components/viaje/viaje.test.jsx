@@ -28,7 +28,13 @@ describe('SelectorPasajeros', () => {
 
 describe('Cotizacion', () => {
   it('desglosa vuelos, hotel y total', () => {
-    render(<Cotizacion cotizacion={cotizar({ vuelo: vueloEjemplo, hotel: hotelEjemplo, pasajeros: 3 })} vuelo={vueloEjemplo} hotel={hotelEjemplo} />);
+    render(
+      <Cotizacion
+        cotizacion={cotizar({ vuelo: vueloEjemplo, hotel: hotelEjemplo, pasajeros: 3 })}
+        vuelo={vueloEjemplo}
+        hotel={hotelEjemplo}
+      />
+    );
     expect(screen.getByText(/Vuelos ·/)).toHaveTextContent('3 pasajeros');
     expect(screen.getByText(/Hotel ·/)).toHaveTextContent('2 habitaciones × 8 noches');
     // 289.000 × 3 + 58.000 × 2 × 8
@@ -36,7 +42,13 @@ describe('Cotizacion', () => {
   });
 
   it('sin vuelo cotiza una noche de hotel como referencia', () => {
-    render(<Cotizacion cotizacion={cotizar({ vuelo: null, hotel: hotelEjemplo, pasajeros: 2 })} vuelo={null} hotel={hotelEjemplo} />);
+    render(
+      <Cotizacion
+        cotizacion={cotizar({ vuelo: null, hotel: hotelEjemplo, pasajeros: 2 })}
+        vuelo={null}
+        hotel={hotelEjemplo}
+      />
+    );
     expect(screen.queryByText(/Vuelos ·/)).not.toBeInTheDocument();
     expect(screen.getByText(/Hotel ·/)).toHaveTextContent('1 noche (referencia)');
     expect(sinEspacios(screen.getByTestId('total-viaje').textContent)).toBe('$58.000');

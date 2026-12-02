@@ -29,13 +29,18 @@ export function errorDesdeGraphQL(error) {
   if (CombinedGraphQLErrors.is(error)) {
     const [primero] = error.errors;
     const codigo = primero?.extensions?.code;
-    return new ApiError(codigo === 'NOT_FOUND' ? 'no-encontrado' : 'consulta', primero?.message ?? 'La consulta GraphQL no es válida.');
+    return new ApiError(
+      codigo === 'NOT_FOUND' ? 'no-encontrado' : 'consulta',
+      primero?.message ?? 'La consulta GraphQL no es válida.'
+    );
   }
   // El servidor respondió con un código HTTP de error (4xx / 5xx). Si el cuerpo
   // ni siquiera era JSON, Apollo lo informa como ServerParseError: manda el código.
   if (ServerError.is(error) || (ServerParseError.is(error) && error.statusCode >= 400)) {
     const status = error.statusCode;
-    return new ApiError(status >= 500 ? 'servidor' : 'cliente', `El servidor respondió con el código ${status}.`, { status });
+    return new ApiError(status >= 500 ? 'servidor' : 'cliente', `El servidor respondió con el código ${status}.`, {
+      status,
+    });
   }
   if (ServerParseError.is(error)) {
     return new ApiError('formato', 'La respuesta del servidor no tiene un formato válido.');

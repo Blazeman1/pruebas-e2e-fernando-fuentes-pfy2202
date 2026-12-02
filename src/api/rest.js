@@ -29,13 +29,17 @@ export async function obtenerJSON(ruta) {
       /* respuesta de error sin JSON */
     }
     const tipo = respuesta.status === 404 ? 'no-encontrado' : respuesta.status >= 500 ? 'servidor' : 'cliente';
-    throw new ApiError(tipo, cuerpo?.mensaje ?? `El servidor respondió con el código ${respuesta.status}.`, { status: respuesta.status });
+    throw new ApiError(tipo, cuerpo?.mensaje ?? `El servidor respondió con el código ${respuesta.status}.`, {
+      status: respuesta.status,
+    });
   }
 
   try {
     return await respuesta.json();
   } catch {
-    throw new ApiError('formato', 'La respuesta del servidor no tiene un formato válido.', { status: respuesta.status });
+    throw new ApiError('formato', 'La respuesta del servidor no tiene un formato válido.', {
+      status: respuesta.status,
+    });
   }
 }
 

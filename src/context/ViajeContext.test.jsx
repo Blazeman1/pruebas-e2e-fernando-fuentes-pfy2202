@@ -9,7 +9,13 @@ const guardado = () => JSON.parse(localStorage.getItem('rumbo-sur-viaje'));
 describe('ViajeContext', () => {
   it('empieza vacío con 2 pasajeros', () => {
     const { result } = usar();
-    expect(result.current.viaje).toEqual({ destinoId: null, destinoNombre: null, vueloId: null, hotelId: null, pasajeros: 2 });
+    expect(result.current.viaje).toEqual({
+      destinoId: null,
+      destinoNombre: null,
+      vueloId: null,
+      hotelId: null,
+      pasajeros: 2,
+    });
     expect(result.current.elementos).toBe(0);
   });
 
@@ -31,7 +37,13 @@ describe('ViajeContext', () => {
       result.current.elegirHotel(hotelEjemplo, 'Cusco');
     });
     act(() => result.current.elegirHotel({ ...hotelEjemplo, id: 'roma-h1', destinoId: 'roma' }, 'Roma'));
-    expect(result.current.viaje).toEqual({ destinoId: 'roma', destinoNombre: 'Roma', vueloId: null, hotelId: 'roma-h1', pasajeros: 4 });
+    expect(result.current.viaje).toEqual({
+      destinoId: 'roma',
+      destinoNombre: 'Roma',
+      vueloId: null,
+      hotelId: 'roma-h1',
+      pasajeros: 4,
+    });
   });
 
   it('quitar el vuelo deja el hotel; quitar ambos vacía el viaje', () => {

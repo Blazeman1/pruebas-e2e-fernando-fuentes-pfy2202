@@ -24,7 +24,7 @@ export default function HotelesDestino() {
   const [soloCompatibles, setSoloCompatibles] = useState(false);
 
   // El vuelo elegido (si es de este destino) sirve para revisar fechas.
-  const vueloElegido = viaje.destinoId === destino.id ? vuelos?.find((v) => v.id === viaje.vueloId) ?? null : null;
+  const vueloElegido = viaje.destinoId === destino.id ? (vuelos?.find((v) => v.id === viaje.vueloId) ?? null) : null;
 
   const visibles = useMemo(() => {
     if (!hoteles) return [];
@@ -53,11 +53,14 @@ export default function HotelesDestino() {
         mostrando={visibles.length}
         total={hoteles.length}
       >
-        {vueloElegido && <Interruptor etiqueta="Para las fechas de mi vuelo" activo={soloCompatibles} onCambiar={setSoloCompatibles} />}
+        {vueloElegido && (
+          <Interruptor etiqueta="Para las fechas de mi vuelo" activo={soloCompatibles} onCambiar={setSoloCompatibles} />
+        )}
       </BarraLista>
       {otroDestino && (
         <p className="rounded-lg bg-amber-50 px-4 py-2 text-sm text-amber-800">
-          Tu viaje actual es a {viaje.destinoNombre}. Si eliges un hotel aquí, empezarás un viaje nuevo a {destino.nombre}.
+          Tu viaje actual es a {viaje.destinoNombre}. Si eliges un hotel aquí, empezarás un viaje nuevo a{' '}
+          {destino.nombre}.
         </p>
       )}
       {visibles.length ? (
@@ -76,7 +79,9 @@ export default function HotelesDestino() {
           ))}
         </ul>
       ) : (
-        <EstadoVacio titulo="No hay hoteles con esos filtros">Desactiva algún filtro para ver más opciones.</EstadoVacio>
+        <EstadoVacio titulo="No hay hoteles con esos filtros">
+          Desactiva algún filtro para ver más opciones.
+        </EstadoVacio>
       )}
     </div>
   );

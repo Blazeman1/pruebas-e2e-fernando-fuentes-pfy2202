@@ -33,18 +33,28 @@ export default function TarjetaDestino({ destino }) {
         </div>
 
         <div className="flex flex-wrap gap-1.5">
-          {tipos.map((t) => <Etiqueta key={t} tipo={t} />)}
+          {tipos.map((t) => (
+            <Etiqueta key={t} tipo={t} />
+          ))}
         </div>
 
         <div className="mt-auto flex items-end justify-between border-t border-arena-200 pt-3">
           <p className="text-sm text-stone-500">
             {destino.precioDesde ? (
-              <>Vuelos desde <strong className="block text-lg text-stone-900">{formatearPrecio(destino.precioDesde)}</strong></>
+              <>
+                Vuelos desde{' '}
+                <strong className="block text-lg text-stone-900">{formatearPrecio(destino.precioDesde)}</strong>
+              </>
             ) : (
               'Sin vuelos disponibles'
             )}
           </p>
-          <span aria-hidden="true" className="text-sm font-semibold text-mar-700 transition-transform group-hover:translate-x-1">Ver viaje →</span>
+          <span
+            aria-hidden="true"
+            className="text-sm font-semibold text-mar-700 transition-transform group-hover:translate-x-1"
+          >
+            Ver viaje →
+          </span>
         </div>
       </div>
     </article>

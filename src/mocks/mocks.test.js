@@ -3,7 +3,14 @@ import { gql } from '@apollo/client';
 import { CABECERA_MOCK } from '../config';
 import { crearClienteGraphQL } from '../api/graphql';
 import { crearFetchEnMemoria } from './memoria';
-import { ESCENARIOS, cambiarEscenario, debeFallarUnaVez, latencias, obtenerEscenario, suscribirEscenario } from './simulador';
+import {
+  ESCENARIOS,
+  cambiarEscenario,
+  debeFallarUnaVez,
+  latencias,
+  obtenerEscenario,
+  suscribirEscenario,
+} from './simulador';
 
 describe('simulador de fallas', () => {
   it('cambia de escenario, avisa a los suscriptores y lo guarda en sessionStorage', () => {
@@ -72,7 +79,9 @@ describe('API simulada en memoria (sin Service Worker)', () => {
   it('respeta la cancelación (AbortController)', async () => {
     const yaCancelada = new AbortController();
     yaCancelada.abort();
-    await expect(fetchEnMemoria('/api/destinos', { signal: yaCancelada.signal })).rejects.toMatchObject({ name: 'AbortError' });
+    await expect(fetchEnMemoria('/api/destinos', { signal: yaCancelada.signal })).rejects.toMatchObject({
+      name: 'AbortError',
+    });
 
     latencias.normal = 1000;
     try {
@@ -91,10 +100,19 @@ describe('esquema GraphQL', () => {
     const { data } = await crearClienteGraphQL().query({
       query: gql`
         query Extra {
-          destino(id: "atlantida") { id }
-          vuelo(id: "nada") { id }
-          hotel(id: "nada") { id }
-          hoteles(destinoId: "cusco", soloDisponibles: true) { id disponible }
+          destino(id: "atlantida") {
+            id
+          }
+          vuelo(id: "nada") {
+            id
+          }
+          hotel(id: "nada") {
+            id
+          }
+          hoteles(destinoId: "cusco", soloDisponibles: true) {
+            id
+            disponible
+          }
         }
       `,
     });

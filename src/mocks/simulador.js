@@ -6,7 +6,10 @@
 export const ESCENARIOS = {
   normal: { nombre: 'Normal', detalle: 'Respuestas correctas con una latencia de ~0,6 s.' },
   lento: { nombre: 'Servidor lento', detalle: 'Cada respuesta tarda 2,5 s.' },
-  intermitente: { nombre: 'Intermitente', detalle: 'El primer intento de cada petición falla con 503; el reintento automático lo resuelve.' },
+  intermitente: {
+    nombre: 'Intermitente',
+    detalle: 'El primer intento de cada petición falla con 503; el reintento automático lo resuelve.',
+  },
   error500: { nombre: 'Error 500', detalle: 'Ambas APIs responden siempre con un error interno.' },
   red: { nombre: 'Sin conexión', detalle: 'La red falla antes de llegar al servidor.' },
 };

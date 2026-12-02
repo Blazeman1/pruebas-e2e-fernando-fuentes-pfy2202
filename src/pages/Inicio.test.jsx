@@ -66,7 +66,9 @@ describe('Inicio', () => {
   it('si el servidor falla muestra el error y se recupera al reintentar', async () => {
     cambiarEscenario('error500');
     const { user } = renderizarApp('/');
-    expect(await screen.findByRole('heading', { name: 'El servidor tuvo un problema' }, { timeout: 4000 })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'El servidor tuvo un problema' }, { timeout: 4000 })
+    ).toBeInTheDocument();
     // El panel del simulador está montado y se actualiza: el cambio va dentro de act().
     act(() => cambiarEscenario('normal'));
     await user.click(screen.getByRole('button', { name: 'Reintentar' }));

@@ -23,7 +23,10 @@ export default function VuelosDestino() {
   const visibles = useMemo(() => {
     if (!vuelos) return [];
     const { comparar } = ORDENES.find((o) => o.valor === orden);
-    return vuelos.filter((v) => !soloDisponibles || v.disponible).slice().sort(comparar);
+    return vuelos
+      .filter((v) => !soloDisponibles || v.disponible)
+      .slice()
+      .sort(comparar);
   }, [vuelos, orden, soloDisponibles]);
 
   if (cargando && !vuelos) return <EsqueletoLista etiqueta="Cargando vuelos" />;
@@ -45,7 +48,8 @@ export default function VuelosDestino() {
       />
       {otroDestino && (
         <p className="rounded-lg bg-amber-50 px-4 py-2 text-sm text-amber-800">
-          Tu viaje actual es a {viaje.destinoNombre}. Si eliges un vuelo aquí, empezarás un viaje nuevo a {destino.nombre}.
+          Tu viaje actual es a {viaje.destinoNombre}. Si eliges un vuelo aquí, empezarás un viaje nuevo a{' '}
+          {destino.nombre}.
         </p>
       )}
       {visibles.length ? (
@@ -63,7 +67,9 @@ export default function VuelosDestino() {
           ))}
         </ul>
       ) : (
-        <EstadoVacio titulo="No hay vuelos con cupos">Desactiva el filtro para ver también los vuelos agotados.</EstadoVacio>
+        <EstadoVacio titulo="No hay vuelos con cupos">
+          Desactiva el filtro para ver también los vuelos agotados.
+        </EstadoVacio>
       )}
     </div>
   );

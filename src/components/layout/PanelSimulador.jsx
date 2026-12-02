@@ -17,13 +17,21 @@ export default function PanelSimulador() {
   const modo = estadoMock.modo === 'memoria' ? 'en memoria (sin Service Worker)' : 'Service Worker de MSW';
 
   return (
-    <details ref={panelRef} className="tarjeta group fixed bottom-4 right-4 z-40 w-[calc(100%-2rem)] max-w-sm open:shadow-xl sm:w-80">
+    <details
+      ref={panelRef}
+      className="tarjeta group fixed bottom-4 right-4 z-40 w-[calc(100%-2rem)] max-w-sm open:shadow-xl sm:w-80"
+    >
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold [&::-webkit-details-marker]:hidden">
         <span className="inline-flex items-center gap-2">
-          <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${escenario === 'normal' ? 'bg-emerald-500' : 'bg-coral-500'}`} />
+          <span
+            aria-hidden="true"
+            className={`h-2.5 w-2.5 rounded-full ${escenario === 'normal' ? 'bg-emerald-500' : 'bg-coral-500'}`}
+          />
           Simulador de API · {ESCENARIOS[escenario].nombre}
         </span>
-        <span aria-hidden="true" className="text-stone-400 transition-transform group-open:rotate-180">▾</span>
+        <span aria-hidden="true" className="text-stone-400 transition-transform group-open:rotate-180">
+          ▾
+        </span>
       </summary>
       <div className="space-y-3 border-t border-arena-200 px-4 pb-4 pt-3">
         <fieldset>
@@ -36,7 +44,9 @@ export default function PanelSimulador() {
                 aria-pressed={escenario === clave}
                 onClick={() => elegir(clave)}
                 className={`rounded-md border px-2 py-1.5 text-xs font-medium transition-colors ${
-                  escenario === clave ? 'border-mar-700 bg-mar-700 text-white' : 'border-stone-300 bg-white hover:border-mar-500'
+                  escenario === clave
+                    ? 'border-mar-700 bg-mar-700 text-white'
+                    : 'border-stone-300 bg-white hover:border-mar-500'
                 }`}
               >
                 {nombre}

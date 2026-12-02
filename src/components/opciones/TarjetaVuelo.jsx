@@ -16,7 +16,9 @@ export default function TarjetaVuelo({ vuelo, elegido, otroDestino, onElegir, on
       <div className="space-y-4">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
           <h3 className="font-sans text-base font-bold">{vuelo.aerolinea}</h3>
-          <span className="text-sm text-stone-500">{vuelo.numero} · {vuelo.clase}</span>
+          <span className="text-sm text-stone-500">
+            {vuelo.numero} · {vuelo.clase}
+          </span>
           <Disponibilidad cantidad={vuelo.asientosDisponibles} unidad="asiento" unidades="asientos" />
         </div>
 
@@ -30,24 +32,45 @@ export default function TarjetaVuelo({ vuelo, elegido, otroDestino, onElegir, on
             <p>{formatearDuracion(vuelo.duracionMin)}</p>
             <div aria-hidden="true" className="relative my-1 h-px bg-stone-300">
               {Array.from({ length: vuelo.escalas }, (_, i) => (
-                <span key={i} className="absolute top-1/2 h-2 w-2 -translate-y-1/2 rounded-full border-2 border-white bg-coral-500" style={{ left: `${((i + 1) * 100) / (vuelo.escalas + 1)}%` }} />
+                <span
+                  key={i}
+                  className="absolute top-1/2 h-2 w-2 -translate-y-1/2 rounded-full border-2 border-white bg-coral-500"
+                  style={{ left: `${((i + 1) * 100) / (vuelo.escalas + 1)}%` }}
+                />
               ))}
             </div>
-            <p className={vuelo.escalas ? 'text-coral-700' : 'text-emerald-700'}>{vuelo.escalas ? plural(vuelo.escalas, 'escala') : 'Directo'}</p>
+            <p className={vuelo.escalas ? 'text-coral-700' : 'text-emerald-700'}>
+              {vuelo.escalas ? plural(vuelo.escalas, 'escala') : 'Directo'}
+            </p>
           </div>
           <div className="text-right">
             <p className="text-2xl font-bold tabular-nums">
               {formatearHora(vuelo.llegada)}
-              {diasDespues && <sup className="ml-0.5 text-xs text-coral-600" title="Llega al día siguiente">+1</sup>}
+              {diasDespues && (
+                <sup className="ml-0.5 text-xs text-coral-600" title="Llega al día siguiente">
+                  +1
+                </sup>
+              )}
             </p>
             <p className="text-sm font-semibold text-stone-500">{vuelo.destino}</p>
           </div>
         </div>
 
         <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-sm sm:grid-cols-3">
-          <div><dt className="rotulo">Ida</dt><dd>{formatearFecha(vuelo.salida)}</dd></div>
-          <div><dt className="rotulo">Regreso</dt><dd>{formatearFecha(vuelo.regreso)}</dd></div>
-          <div className="col-span-2 sm:col-span-1"><dt className="rotulo">Estadía · equipaje</dt><dd>{plural(noches, 'noche')} · {vuelo.equipaje}</dd></div>
+          <div>
+            <dt className="rotulo">Ida</dt>
+            <dd>{formatearFecha(vuelo.salida)}</dd>
+          </div>
+          <div>
+            <dt className="rotulo">Regreso</dt>
+            <dd>{formatearFecha(vuelo.regreso)}</dd>
+          </div>
+          <div className="col-span-2 sm:col-span-1">
+            <dt className="rotulo">Estadía · equipaje</dt>
+            <dd>
+              {plural(noches, 'noche')} · {vuelo.equipaje}
+            </dd>
+          </div>
         </dl>
       </div>
 

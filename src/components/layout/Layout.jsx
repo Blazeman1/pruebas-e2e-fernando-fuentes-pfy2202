@@ -29,7 +29,10 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <a href="#contenido" className="absolute -left-[999px] top-2 z-50 rounded bg-mar-800 px-4 py-2 text-white focus:left-4">
+      <a
+        href="#contenido"
+        className="absolute -left-[999px] top-2 z-50 rounded bg-mar-800 px-4 py-2 text-white focus:left-4"
+      >
         Saltar al contenido
       </a>
 
@@ -49,13 +52,19 @@ export default function Layout() {
           </Link>
           <nav aria-label="Principal">
             <ul className="flex items-center gap-1">
-              <li><NavLink to="/" end className={claseEnlace}>Destinos</NavLink></li>
+              <li>
+                <NavLink to="/" end className={claseEnlace}>
+                  Destinos
+                </NavLink>
+              </li>
               <li>
                 <NavLink to="/mi-viaje" className={claseEnlace}>
                   Mi viaje
                   {elementos > 0 && (
                     <span className="grid h-5 min-w-5 place-items-center rounded-full bg-coral-500 px-1 text-xs font-bold text-white">
-                      <span className="sr-only">(</span>{elementos}<span className="sr-only"> elegidos)</span>
+                      <span className="sr-only">(</span>
+                      {elementos}
+                      <span className="sr-only"> elegidos)</span>
                     </span>
                   )}
                 </NavLink>
@@ -67,18 +76,25 @@ export default function Layout() {
 
       {estadoMock.modo === 'memoria' && (
         <p className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-xs text-amber-800">
-          El Service Worker de la API simulada no está disponible en esta carga (pasa en ventanas privadas y, en Firefox, a veces al recargar). La app sigue funcionando con la API simulada en memoria.
+          El Service Worker de la API simulada no está disponible en esta carga (pasa en ventanas privadas y, en
+          Firefox, a veces al recargar). La app sigue funcionando con la API simulada en memoria.
         </p>
       )}
 
       <Aviso />
 
-      <main id="contenido" ref={mainRef} tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-6 focus:outline-none sm:pt-8">
+      <main
+        id="contenido"
+        ref={mainRef}
+        tabIndex={-1}
+        className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-6 focus:outline-none sm:pt-8"
+      >
         <Outlet />
       </main>
 
       <footer className="border-t border-arena-200 px-4 py-6 text-center text-sm text-stone-500">
-        © {new Date().getFullYear()} Rumbo Sur · Proyecto académico PFY2202 · Destinos por API REST y vuelos y hoteles por API GraphQL, simuladas con MSW
+        © {new Date().getFullYear()} Rumbo Sur · Proyecto académico PFY2202 · Destinos por API REST y vuelos y hoteles
+        por API GraphQL, simuladas con MSW
       </footer>
 
       {MOCK_ACTIVO && <PanelSimulador />}

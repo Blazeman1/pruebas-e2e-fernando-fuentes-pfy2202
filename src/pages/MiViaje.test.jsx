@@ -15,7 +15,13 @@ describe('Mi viaje', () => {
 
   it('muestra vuelo, hotel y total; recalcula al cambiar pasajeros', async () => {
     // Cusco: vuelo más barato ($246.000, 7 noches) + Casa Andina ($58.000/noche)
-    guardarViaje({ destinoId: 'cusco', destinoNombre: 'Cusco', vueloId: 'cusco-v5', hotelId: 'cusco-h1', pasajeros: 2 });
+    guardarViaje({
+      destinoId: 'cusco',
+      destinoNombre: 'Cusco',
+      vueloId: 'cusco-v5',
+      hotelId: 'cusco-h1',
+      pasajeros: 2,
+    });
     const { user } = renderizarApp('/mi-viaje');
     expect(screen.getByRole('status', { name: 'Cargando tu viaje' })).toBeInTheDocument();
     expect(await screen.findByRole('heading', { level: 1, name: 'Cusco, Perú' })).toBeInTheDocument();
@@ -29,9 +35,17 @@ describe('Mi viaje', () => {
 
   it('advierte cuando no alcanzan los asientos y bloquea la reserva', async () => {
     // Cusco, segunda salida: quedan 3 asientos.
-    guardarViaje({ destinoId: 'cusco', destinoNombre: 'Cusco', vueloId: 'cusco-v2', hotelId: 'cusco-h1', pasajeros: 4 });
+    guardarViaje({
+      destinoId: 'cusco',
+      destinoNombre: 'Cusco',
+      vueloId: 'cusco-v2',
+      hotelId: 'cusco-h1',
+      pasajeros: 4,
+    });
     renderizarApp('/mi-viaje');
-    expect(await screen.findByRole('alert')).toHaveTextContent('El vuelo solo tiene 3 asientos disponibles para 4 pasajeros.');
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'El vuelo solo tiene 3 asientos disponibles para 4 pasajeros.'
+    );
     expect(screen.getByRole('button', { name: 'Solicitar reserva' })).toBeDisabled();
   });
 
@@ -81,7 +95,9 @@ describe('Mi viaje', () => {
     servidor.use(graphql.query('SeleccionViaje', () => HttpResponse.error()));
     guardarViaje({ destinoId: 'roma', destinoNombre: 'Roma', vueloId: 'roma-v1' });
     const { user } = renderizarApp('/mi-viaje');
-    expect(await screen.findByRole('heading', { name: 'Sin conexión con el servidor' }, { timeout: 4000 })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'Sin conexión con el servidor' }, { timeout: 4000 })
+    ).toBeInTheDocument();
     servidor.resetHandlers();
     await user.click(screen.getByRole('button', { name: 'Reintentar' }));
     expect(await screen.findByRole('heading', { level: 1, name: 'Roma, Italia' })).toBeInTheDocument();

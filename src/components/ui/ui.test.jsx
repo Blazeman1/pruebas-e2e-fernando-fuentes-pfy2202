@@ -34,7 +34,11 @@ describe('Estrellas', () => {
 
 describe('EstadoVacio', () => {
   it('muestra título, explicación y acción', () => {
-    render(<EstadoVacio titulo="Sin resultados" accion={<button type="button">Limpiar</button>}>Prueba otra cosa.</EstadoVacio>);
+    render(
+      <EstadoVacio titulo="Sin resultados" accion={<button type="button">Limpiar</button>}>
+        Prueba otra cosa.
+      </EstadoVacio>
+    );
     expect(screen.getByText('Sin resultados')).toBeInTheDocument();
     expect(screen.getByText('Prueba otra cosa.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Limpiar' })).toBeInTheDocument();
@@ -57,7 +61,10 @@ describe('EstadoError', () => {
   it('ofrece Reintentar y muestra el detalle técnico', async () => {
     const onReintentar = jest.fn();
     const { user } = renderizarConRouter(
-      <EstadoError error={new ApiError('servidor', 'Falló', { status: 500, intentos: 3 })} onReintentar={onReintentar} />
+      <EstadoError
+        error={new ApiError('servidor', 'Falló', { status: 500, intentos: 3 })}
+        onReintentar={onReintentar}
+      />
     );
     expect(screen.getByText('Detalle técnico: código 500 · 3 intentos')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Reintentar' }));
@@ -65,7 +72,9 @@ describe('EstadoError', () => {
   });
 
   it('ante un 404 no ofrece Reintentar, solo volver a los destinos', () => {
-    renderizarConRouter(<EstadoError error={new ApiError('no-encontrado', 'No existe', { status: 404 })} onReintentar={() => {}} />);
+    renderizarConRouter(
+      <EstadoError error={new ApiError('no-encontrado', 'No existe', { status: 404 })} onReintentar={() => {}} />
+    );
     expect(screen.queryByRole('button', { name: 'Reintentar' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Ver todos los destinos' })).toHaveAttribute('href', '/');
   });

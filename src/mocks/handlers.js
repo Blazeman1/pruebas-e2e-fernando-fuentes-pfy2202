@@ -78,19 +78,25 @@ async function resolverGraphQL({ query, variables, operationName }) {
 
 export const handlers = [
   // ---------------- API REST ----------------
-  http.get('*/api/destinos', marcar(async ({ request }) => {
-    const falla = await aplicarEscenario(request.url, errorREST);
-    if (falla) return falla;
-    return HttpResponse.json(DESTINOS.map(resumen));
-  })),
+  http.get(
+    '*/api/destinos',
+    marcar(async ({ request }) => {
+      const falla = await aplicarEscenario(request.url, errorREST);
+      if (falla) return falla;
+      return HttpResponse.json(DESTINOS.map(resumen));
+    })
+  ),
 
-  http.get('*/api/destinos/:id', marcar(async ({ request, params }) => {
-    const falla = await aplicarEscenario(request.url, errorREST);
-    if (falla) return falla;
-    const destino = DESTINOS.find((d) => d.id === params.id);
-    if (!destino) return errorREST(`No existe el destino "${params.id}".`, 404);
-    return HttpResponse.json(ficha(destino));
-  })),
+  http.get(
+    '*/api/destinos/:id',
+    marcar(async ({ request, params }) => {
+      const falla = await aplicarEscenario(request.url, errorREST);
+      if (falla) return falla;
+      const destino = DESTINOS.find((d) => d.id === params.id);
+      if (!destino) return errorREST(`No existe el destino "${params.id}".`, 404);
+      return HttpResponse.json(ficha(destino));
+    })
+  ),
 
   // ---------------- API GraphQL ----------------
   // Las operaciones que usa la aplicación, por nombre (como en la guía)...

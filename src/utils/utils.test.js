@@ -2,7 +2,12 @@ import { aFecha, diasEntre, formatearDuracion, formatearHora, formatearPrecio } 
 import { cotizar, habitacionesPara, hotelCubreVuelo, revisarViaje } from './viaje';
 
 const vuelo = { precio: 300000, llegada: '2026-12-12T12:25', regreso: '2026-12-20', asientosDisponibles: 3 };
-const hotel = { precioNoche: 50000, disponibleDesde: '2026-12-01', disponibleHasta: '2027-03-15', habitacionesDisponibles: 2 };
+const hotel = {
+  precioNoche: 50000,
+  disponibleDesde: '2026-12-01',
+  disponibleHasta: '2027-03-15',
+  habitacionesDisponibles: 2,
+};
 
 describe('formato', () => {
   it('lee "AAAA-MM-DD" como fecha local, sin correrse un día', () => {
@@ -25,8 +30,12 @@ describe('cotización y validación del viaje', () => {
   it('calcula noches, habitaciones y total', () => {
     expect(habitacionesPara(3)).toBe(2);
     expect(cotizar({ vuelo, hotel, pasajeros: 3 })).toEqual({
-      pasajeros: 3, habitaciones: 2, noches: 8,
-      totalVuelos: 900000, totalHotel: 800000, total: 1700000,
+      pasajeros: 3,
+      habitaciones: 2,
+      noches: 8,
+      totalVuelos: 900000,
+      totalHotel: 800000,
+      total: 1700000,
     });
   });
   it('sin problemas cuando hay cupos y fechas compatibles', () => {

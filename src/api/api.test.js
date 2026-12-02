@@ -90,7 +90,14 @@ describe('API GraphQL de vuelos y hoteles', () => {
 
   it('devuelve solo los campos que la consulta pide', async () => {
     const { data } = await nuevoCliente().query({
-      query: gql`query SoloPrecios($id: ID!) { vuelos(destinoId: $id) { id precio } }`,
+      query: gql`
+        query SoloPrecios($id: ID!) {
+          vuelos(destinoId: $id) {
+            id
+            precio
+          }
+        }
+      `,
       variables: { id: 'roma' },
     });
     expect(Object.keys(data.vuelos[0]).sort()).toEqual(['__typename', 'id', 'precio']);
@@ -98,10 +105,18 @@ describe('API GraphQL de vuelos y hoteles', () => {
 
   it('aplica filtros por argumentos (solo disponibles, estrellas mínimas)', async () => {
     const { data } = await nuevoCliente().query({
-      query: gql`query Filtros($id: ID!) {
-        vuelos(destinoId: $id, soloDisponibles: true) { id disponible }
-        hoteles(destinoId: $id, estrellasMin: 4) { id estrellas }
-      }`,
+      query: gql`
+        query Filtros($id: ID!) {
+          vuelos(destinoId: $id, soloDisponibles: true) {
+            id
+            disponible
+          }
+          hoteles(destinoId: $id, estrellasMin: 4) {
+            id
+            estrellas
+          }
+        }
+      `,
       variables: { id: 'cusco' },
     });
     expect(data.vuelos.length).toBeLessThan(5);
@@ -118,7 +133,16 @@ describe('API GraphQL de vuelos y hoteles', () => {
 
   it('rechaza una consulta con un campo que no existe en el esquema', async () => {
     const error = await nuevoCliente()
-      .query({ query: gql`query Mala { vuelos(destinoId: "roma") { id piloto } }` })
+      .query({
+        query: gql`
+          query Mala {
+            vuelos(destinoId: "roma") {
+              id
+              piloto
+            }
+          }
+        `,
+      })
       .catch((e) => e);
     expect(errorDesdeGraphQL(error)).toMatchObject({ tipo: 'consulta' });
     expect(error.message).toContain('piloto');

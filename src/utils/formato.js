@@ -6,7 +6,12 @@
 // usa la hora local en todos los navegadores (Chrome, Firefox, Safari y Edge).
 
 const precio = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 });
-const fechaLarga = new Intl.DateTimeFormat('es-CL', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+const fechaLarga = new Intl.DateTimeFormat('es-CL', {
+  weekday: 'short',
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+});
 const fechaCorta = new Intl.DateTimeFormat('es-CL', { day: 'numeric', month: 'short' });
 
 export const formatearPrecio = (valor) => precio.format(valor);

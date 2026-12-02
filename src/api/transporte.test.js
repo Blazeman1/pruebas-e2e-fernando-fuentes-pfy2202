@@ -5,7 +5,8 @@ import { configurarRespaldo, fetchConTiempo, usarTransporte } from './transporte
 
 const simulada = (cuerpo) => new Response(JSON.stringify(cuerpo), { headers: { [CABECERA_MOCK]: '1' } });
 // Lo que entrega GitHub Pages cuando la petición no pasa por el mock: una página HTML.
-const paginaHTML = () => new Response('<!doctype html><title>404</title>', { status: 404, headers: { 'Content-Type': 'text/html' } });
+const paginaHTML = () =>
+  new Response('<!doctype html><title>404</title>', { status: 404, headers: { 'Content-Type': 'text/html' } });
 
 describe('transporte con respaldo', () => {
   it('usa la respuesta simulada tal cual cuando el Service Worker responde', async () => {
@@ -22,7 +23,10 @@ describe('transporte con respaldo', () => {
     const respaldo = jest.fn(async () => usarTransporte(async () => simulada({ desde: 'memoria' })));
     configurarRespaldo(respaldo);
 
-    const [a, b] = await Promise.all([fetchConTiempo('/api/destinos'), fetchConTiempo('/graphql', { method: 'POST', body: '{}' })]);
+    const [a, b] = await Promise.all([
+      fetchConTiempo('/api/destinos'),
+      fetchConTiempo('/graphql', { method: 'POST', body: '{}' }),
+    ]);
     expect(await a.json()).toEqual({ desde: 'memoria' });
     expect(await b.json()).toEqual({ desde: 'memoria' });
     expect(respaldo).toHaveBeenCalledTimes(1);
