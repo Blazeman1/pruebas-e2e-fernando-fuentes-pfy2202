@@ -42,16 +42,11 @@ jobs:
           retention-days: 14
 
       - name: Pruebas E2E (Cypress)
-        uses: cypress-io/github-action@v6
-        with:
-          install: false # ya instalado por npm ci
-          # Vite escucha en 127.0.0.1 (IPv4): con "localhost" el runner de GitHub
-          # puede intentar ::1 (IPv6) y la espera falla con "Socket closed".
-          start: npm run start:e2e
-          wait-on: 'http://127.0.0.1:5173'
-          config: baseUrl=http://127.0.0.1:5173
-          wait-on-timeout: 120
-          browser: chrome
+        # Mismo método que `npm run test:e2e` en un equipo: start-server-and-test
+        # levanta Vite en 127.0.0.1:5173, espera a que responda, corre Cypress
+        # en Chrome y apaga el servidor. (La espera de cypress-io/github-action@v6
+        # fallaba de inmediato con "Socket closed before the connection was established".)
+        run: npm run test:e2e:ci
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
