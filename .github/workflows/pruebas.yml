@@ -45,8 +45,11 @@ jobs:
         uses: cypress-io/github-action@v6
         with:
           install: false # ya instalado por npm ci
-          start: npm start
-          wait-on: 'http://localhost:5173'
+          # Vite escucha en 127.0.0.1 (IPv4): con "localhost" el runner de GitHub
+          # puede intentar ::1 (IPv6) y la espera falla con "Socket closed".
+          start: npm run start:e2e
+          wait-on: 'http://127.0.0.1:5173'
+          config: baseUrl=http://127.0.0.1:5173
           wait-on-timeout: 120
           browser: chrome
       - uses: actions/upload-artifact@v4

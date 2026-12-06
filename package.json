@@ -6,6 +6,7 @@
   "scripts": {
     "start": "vite",
     "dev": "vite",
+    "start:e2e": "vite --host 127.0.0.1 --port 5173 --strictPort",
     "build": "vite build",
     "build:pages": "vite build --mode ghpages",
     "preview": "vite preview",
@@ -16,10 +17,11 @@
     "test:coverage": "jest --coverage",
     "cy:open": "cypress open --e2e",
     "cy:run": "cypress run --e2e",
-    "test:e2e": "start-server-and-test start http://localhost:5173 cy:run",
+    "test:e2e": "start-server-and-test start:e2e http://127.0.0.1:5173 cy:run:e2e",
     "test:navegadores": "playwright test",
     "predeploy": "npm run build:pages",
-    "deploy": "gh-pages -d dist --nojekyll"
+    "deploy": "gh-pages -d dist --nojekyll",
+    "cy:run:e2e": "cypress run --e2e --config baseUrl=http://127.0.0.1:5173"
   },
   "dependencies": {
     "react": "^19.1.0",

@@ -51,7 +51,7 @@ npm run cy:open     # terminal 2: abre Cypress → E2E Testing → elegir navega
 O sin ventanas, en un solo comando (levanta la app, corre todas las pruebas y la detiene):
 
 ```bash
-npm run test:e2e    # start-server-and-test start http://localhost:5173 cy:run
+npm run test:e2e    # levanta la app en 127.0.0.1:5173, corre `cypress run` y la detiene
 ```
 
 ### Las pruebas
@@ -139,7 +139,7 @@ De la semana 5 se mantienen las pruebas de compatibilidad con Playwright: 12 esc
 
 1. `npm run lint` y `npm run format:check`.
 2. `npm run test:coverage`, con el reporte como artefacto **cobertura**.
-3. Cypress en Chrome contra la app levantada con `npm start` (si falla, las capturas quedan como artefacto).
+3. Cypress en Chrome contra la app levantada con `npm run start:e2e` (si falla, las capturas quedan como artefacto). Ese script fija la dirección IPv4 `127.0.0.1`: con `localhost`, el servidor de GitHub intentaba conectarse por IPv6 y la espera fallaba con *Socket closed before the connection was established* (error de la primera ejecución).
 4. Playwright en los 5 navegadores.
 
 ## Ejecución
