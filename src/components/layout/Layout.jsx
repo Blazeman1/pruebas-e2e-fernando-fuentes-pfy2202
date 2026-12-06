@@ -6,7 +6,7 @@ import Aviso from './Aviso';
 import PanelSimulador from './PanelSimulador';
 
 const claseEnlace = ({ isActive }) =>
-  `relative inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+  `relative inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition-colors sm:px-3.5 ${
     isActive ? 'bg-white text-mar-800' : 'text-mar-50 hover:bg-mar-700'
   }`;
 
@@ -46,7 +46,7 @@ export default function Layout() {
               <path d="M8 26h16" stroke="#fcfaf6" strokeWidth="2" strokeLinecap="round" opacity=".7" />
             </svg>
             <span className="leading-tight">
-              <strong className="block font-display text-xl">Rumbo Sur</strong>
+              <strong className="block whitespace-nowrap font-display text-lg sm:text-xl">Rumbo Sur</strong>
               <small className="hidden text-mar-100 sm:block">Agencia de viajes</small>
             </span>
           </Link>

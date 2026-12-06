@@ -14,12 +14,15 @@ describe('En un teléfono', () => {
     cy.findAllByRole('article', { name: /^Vuelo / }).should('have.length', 5);
     cy.sinDesbordeHorizontal();
 
+    // Por fecha de salida, el primer vuelo con cupos tiene 12 asientos.
+    cy.findByLabelText('Ordenar por').select('Fecha de salida');
     cy.findAllByRole('button', { name: /^Elegir el vuelo/ })
       .first()
       .click();
     cy.findByRole('link', { name: /Mi viaje/ }).click();
     cy.findByRole('heading', { level: 1, name: 'Rapa Nui, Chile' }).should('be.visible');
     cy.findByTestId('total-viaje').should('be.visible');
+    cy.findByRole('alert').should('not.exist'); // hay asientos para los 2 pasajeros
     cy.sinDesbordeHorizontal();
   });
 });
